@@ -1,0 +1,10 @@
+# Terraform state files
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# Terraform lock file
+.terraform.lock.hcl
+
+# IDE directories
+.idea/

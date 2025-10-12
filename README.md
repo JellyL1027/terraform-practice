@@ -1,10 +1,9 @@
 ## Terraform 設定重點
 
 ### 1. AWS Provider
-
 ```hcl
 provider "aws" {
-  region = "ap-northeast-1"  # 東京區
+  region  = var.aws_region
 }
 ```
 
@@ -41,15 +40,23 @@ resource "aws_security_group" "web_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+```
+### 4. 建立 Key Pair 實例
+```hcl
+resource "aws_key_pair" "my_key" {
+  key_name = "my-key"
+  public_key = file(var.public_key_path)
+}
 ```
 
-### 4. 建立 EC2 實例
+### 5. 建立 EC2 實例
 ```hcl
 resource "aws_instance" "web" {
   ami                    = data.aws_ami.amazon_linux_2.id
-  instance_type          = "t3.micro"
+  instance_type          = var.instance_type
   vpc_security_group_ids = [aws_security_group.web_sg.id]
-  key_name               = "test key"
+  key_name               = aws_key_pair.my_key.key_name
 
   tags = {
     Name = "web-server"
